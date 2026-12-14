@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  /* Core surfaces */
+  --bg-page: #0f0f0f;
+  --bg-panel: #161616;
+  --bg-elevated: #1c1c1c;
+  --bg-hover: #1c1c1c;
+  --bg-input: #121212;
+
+  /* Borders */
+  --border-subtle: #2a2a2a;
+  --border-strong: #3a3a3a;
+
+  /* Typography */
+  --text-primary: #d1d4dc;
+  --text-secondary: #9ca0ab;
+  --text-muted: #787b86;
+  --text-on-accent: #04130c;
+
+  /* Brand emerald green & gradient (controls, active states, logo Quant, accent line) */
+  --accent-green: #10b981;
+  --accent-green-hover: #34d399;
+  --accent-green-soft: rgba(16, 185, 129, 0.16);
+  --accent-green-text: #34d399;
+  --green-gradient: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%);
+  --green-gradient-hover: linear-gradient(135deg, #10b981 0%, #34d399 60%, #6ee7b7 100%);
+  --green-glow: 0 0 0 3px rgba(16, 185, 129, 0.24), 0 0 18px rgba(5, 150, 105, 0.20);
+  --hero-radial-glow: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.04) 36%, rgba(15, 15, 15, 0) 68%);
+
+  /* Flat TradingView semantic market colors (candles, volume, P&L / change) */
+  --tv-up: #089981;
+  --tv-down: #f23645;
+  --tv-up-soft: rgba(8, 153, 129, 0.16);
+  --tv-down-soft: rgba(242, 54, 69, 0.16);
+  --tv-up-vol: rgba(8, 153, 129, 0.28);
+  --tv-down-vol: rgba(242, 54, 69, 0.28);
+
+  /* Compatibility tokens for secondary screens */
+  --accent-red: #f23645;
+  --accent-red-soft: rgba(242, 54, 69, 0.16);
+  --accent-red-text: #f23645;
+
+  --accent-amber: #c7922e;
+  --accent-amber-soft: rgba(199, 146, 46, 0.16);
+  --accent-amber-text: #e0ad48;
+
+  /* Chart styling */
+  --chart-bg: #0f0f0f;
+  --chart-grid: #1a1a1a;
+  --chart-border: #2a2a2a;
+  --chart-text: #787b86;
+  --chart-crosshair: #758696;
+  --chart-crosshair-label: #363a45;
+  --chart-up: #089981;
+  --chart-down: #f23645;
+  --chart-vol-up: rgba(8, 153, 129, 0.28);
+  --chart-vol-down: rgba(242, 54, 69, 0.28);
+
+  /* Fonts */
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--accent-green-hover);
+    box-shadow: var(--green-glow);
+  }
+}
+
+.green-gradient-bg {
+  background: var(--green-gradient);
+  color: var(--text-on-accent);
+}
+
+.green-gradient-bg:hover:not(:disabled) {
+  background: var(--green-gradient-hover);
+}
+
+.green-gradient-text {
+  background: var(--green-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zoom-btn {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.zoom-btn:hover {
+  background: var(--green-gradient);
+  border-color: var(--accent-green-hover);
+  color: var(--text-on-accent);
+}
+
+.input-green-focus:focus-within {
+  border-color: var(--accent-green-hover);
+  box-shadow: var(--green-glow);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}

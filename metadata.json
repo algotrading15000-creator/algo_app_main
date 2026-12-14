@@ -1,0 +1,6 @@
+{
+  "name": "NSE Market Data Desk",
+  "description": "Local-first NSE market data verification tool with Angel One SmartAPI, SQLite candle storage, live WebSocket feed, Lightweight Charts, and data quality diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
